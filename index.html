@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner - Your Personal Study Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class='bx bx-book-reader'></i>
+                <span>Study Planner</span>
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class='bx bx-home'></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#tasks" class="nav-link" data-section="tasks">
+                    <i class='bx bx-task'></i>
+                    <span>Tasks</span>
+                </a>
+                <a href="#schedule" class="nav-link" data-section="schedule">
+                    <i class='bx bx-calendar'></i>
+                    <span>Schedule</span>
+                </a>
+                <a href="#timer" class="nav-link" data-section="timer">
+                    <i class='bx bx-timer'></i>
+                    <span>Timer</span>
+                </a>
+                <a href="#notes" class="nav-link" data-section="notes">
+                    <i class='bx bx-note'></i>
+                    <span>Notes</span>
+                </a>
+                <a href="#stats" class="nav-link" data-section="stats">
+                    <i class='bx bx-bar-chart-alt-2'></i>
+                    <span>Statistics</span>
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class='bx bx-moon'></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your study overview</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class='bx bx-task'></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalTasks">0</h3>
+                        <p>Total Tasks</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class='bx bx-check-circle'></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="completedTasks">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class='bx bx-time-five'></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="studyTime">0h</h3>
+                        <p>Study Time Today</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <i class='bx bx-trending-up'></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="streak">0</h3>
+                        <p>Day Streak</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-card">
+                    <h2>Today's Tasks</h2>
+                    <div id="todayTasks" class="task-list">
+                        <p class="empty-state">No tasks for today. Add some tasks to get started!</p>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h2>Upcoming Schedule</h2>
+                    <div id="upcomingSchedule" class="schedule-list">
+                        <p class="empty-state">No upcoming schedule items.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasks Section -->
+        <section id="tasks" class="section">
+            <div class="section-header">
+                <h1>Study Tasks</h1>
+                <p>Manage your study tasks and assignments</p>
+            </div>
+            
+            <div class="tasks-container">
+                <div class="task-form-card">
+                    <h2>Add New Task</h2>
+                    <form id="taskForm">
+                        <div class="form-group">
+                            <label for="taskTitle">Task Title</label>
+                            <input type="text" id="taskTitle" placeholder="e.g., Complete Math Assignment" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="taskSubject">Subject</label>
+                                <input type="text" id="taskSubject" placeholder="e.g., Mathematics" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="taskPriority">Priority</label>
+                                <select id="taskPriority" required>
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="taskDueDate">Due Date</label>
+                                <input type="date" id="taskDueDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="taskEstimatedTime">Estimated Time (hours)</label>
+                                <input type="number" id="taskEstimatedTime" min="0.5" step="0.5" placeholder="2" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="taskDescription">Description</label>
+                            <textarea id="taskDescription" rows="3" placeholder="Add any additional notes..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">
+                            <i class='bx bx-plus'></i>
+                            Add Task
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="tasks-list-container">
+                    <div class="tasks-header">
+                        <h2>Your Tasks</h2>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="pending">Pending</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                            <class="filter-btn" data-filter="high">High Priority</button>
+                        </div>
+                    </div>
+                    
+                    <div id="tasksList" class="tasks-list">
+                        <p class="empty-state">No tasks yet. Create your first task above!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section id="schedule" class="section">
+            <div class="section-header">
+                <h1>Study Schedule</h1>
+                <p>Plan your study sessions</p>
+            </div>
+            
+            <div class="schedule-container">
+                <div class="schedule-form-card">
+                    <h2>Add Study Session</h2>
+                    <form id="scheduleForm">
+                        <div class="form-group">
+                            <label for="scheduleSubject">Subject</label>
+                            <input type="text" id="scheduleSubject" placeholder="e.g., Physics" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="scheduleDate">Date</label>
+                                <input type="date" id="scheduleDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="scheduleTime">Time</label>
+                                <input type="time" id="scheduleTime" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="scheduleDuration">Duration (minutes)</label>
+                                <input type="number" id="scheduleDuration" min="15" step="15" placeholder="60" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="scheduleTopic">Topic</label>
+                                <input type="text" id="scheduleTopic" placeholder="e.g., Chapter 5">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">
+                            <i class='bx bx-plus'></i>
+                            Add Session
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" id="prevMonth">
+                            <i class='bx bx-chevron-left'></i>
+                        </button>
+                        <h2 id="currentMonth"></h2>
+                        <button class="calendar-nav" id="nextMonth">
+                            <i class='bx bx-chevron-right'></i>
+                        </button>
+                    </div>
+                    <div id="calendar" class="calendar"></div>
+                </div>
+            </div>
+            
+            <div class="upcoming-sessions">
+                <h2>Upcoming Sessions</h2>
+                <div id="upcomingSessionsList" class="sessions-list">
+                    <p class="empty-state">No upcoming sessions scheduled.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timer Section -->
+        <section id="timer" class="section">
+            <div class="section-header">
+                <h1>Pomodoro Timer</h1>
+                <p>Focus on your studies with the Pomodoro technique</p>
+            </div>
+            
+            <div class="timer-container">
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <svg class="timer-svg">
+                            <circle class="timer-progress" cx="150" cy="150" r="140"></circle>
+                        </svg>
+                        <div class="timer-content">
+                            <div id="timerDisplay" class="timer-time">25:00</div>
+                            <div id="timerLabel" class="timer-label">Focus Time</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timer-controls">
+                    <button id="startTimer" class="timer-btn btn-primary">
+                        <i class='bx bx-play'></i>
+                        Start
+                    </button>
+                    <button id="pauseTimer" class="timer-btn btn-secondary" disabled>
+                        <i class='bx bx-pause'></i>
+                        Pause
+                    </button>
+                    <button id="resetTimer" class="timer-btn btn-secondary">
+                        <i class='bx bx-reset'></i>
+                        Reset
+                    </button>
+                </div>
+                
+                <div class="timer-settings">
+                    <div class="setting-group">
+                        <label>Focus Duration (minutes)</label>
+                        <input type="number" id="focusDuration" min="5" max="60" value="25" step="5">
+                    </div>
+                    <div class="setting-group">
+                        <label>Short Break (minutes)</label>
+                        <input type="number" id="shortBreak" min="1" max="15" value="5" step="1">
+                    </div>
+                    <div class="setting-group">
+                        <label>Long Break (minutes)</label>
+                        <input type="number" id="longBreak" min="5" max="30" value="15" step="5">
+                    </div>
+                </div>
+                
+                <div class="timer-stats">
+                    <div class="timer-stat">
+                        <i class='bx bx-check-circle'></i>
+                        <span>Completed Pomodoros: <strong id="completedPomodoros">0</strong></span>
+                    </div>
+                    <div class="timer-stat">
+                        <i class='bx bx-time'></i>
+                        <span>Total Focus Time: <strong id="totalFocusTime">0h 0m</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notes Section -->
+        <section id="notes" class="section">
+            <div class="section-header">
+                <h1>Study Notes</h1>
+                <p>Keep track of important information</p>
+            </div>
+            
+            <div class="notes-container">
+                <div class="notes-sidebar">
+                    <button class="btn-primary" id="newNoteBtn">
+                        <i class='bx bx-plus'></i>
+                        New Note
+                    </button>
+                    <div id="notesList" class="notes-list">
+                        <p class="empty-state">No notes yet. Create your first note!</p>
+                    </div>
+                </div>
+                
+                <div class="notes-editor">
+                    <div id="noteEditor" class="note-editor-content" style="display: none;">
+                        <div class="note-header">
+                            <input type="text" id="noteTitle" class="note-title-input" placeholder="Note Title">
+                            <div class="note-actions">
+                                <button class="note-action-btn" id="saveNote">
+                                    <i class='bx bx-save'></i>
+                                </button>
+                                <button class="note-action-btn" id="deleteNote">
+                                    <i class='bx bx-trash'></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="note-meta">
+                            <select id="noteSubject" class="note-subject-select">
+                                <option value="">Select Subject</option>
+                            </select>
+                            <input type="date" id="noteDate" class="note-date-input">
+                        </div>
+                        <textarea id="noteContent" class="note-content" placeholder="Start writing your notes here..."></textarea>
+                    </div>
+                    <div id="notePlaceholder" class="note-placeholder">
+                        <i class='bx bx-note'></i>
+                        <p>Select a note from the sidebar or create a new one</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="stats" class="section">
+            <div class="section-header">
+                <h1>Statistics</h1>
+                <p>Track your study progress and performance</p>
+            </div>
+            
+            <div class="stats-overview">
+                <div class="stat-overview-card">
+                    <h3>This Week</h3>
+                    <div class="stat-overview-content">
+                        <div class="stat-item">
+                            <span class="stat-label">Study Hours</span>
+                            <span class="stat-value" id="weekStudyHours">0h</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Tasks Completed</span>
+                            <span class="stat-value" id="weekTasksCompleted">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Pomodoros</span>
+                            <span class="stat-value" id="weekPomodoros">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-overview-card">
+                    <h3>This Month</h3>
+                    <div class="stat-overview-content">
+                        <div class="stat-item">
+                            <span class="stat-label">Study Hours</span>
+                            <span class="stat-value" id="monthStudyHours">0h</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Tasks Completed</span>
+                            <span class="stat-value" id="monthTasksCompleted">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Pomodoros</span>
+                            <span class="stat-value" id="monthPomodoros">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Study Time by Subject</h3>
+                    <canvas id="subjectChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Weekly Study Activity</h3>
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="achievements-section">
+                <h2>Achievements</h2>
+                <div id="achievementsList" class="achievements-grid">
+                    <!-- Achievements will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Motivational Thoughts Container -->
+    <div id="motivationalThoughts" class="motivational-thoughts">
+        <div class="thought-content">
+            <i class='bx bx-quote-alt-left thought-icon'></i>
+            <p id="thoughtText" class="thought-text">Loading inspiration...</p>
+            <i class='bx bx-quote-alt-right thought-icon'></i>
+        </div>
+        <div class="thought-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
